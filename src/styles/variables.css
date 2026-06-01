@@ -1,0 +1,30 @@
+/* ============================================================
+   Design tokens — warm ink + electric lime accent
+   Change --accent here to re-theme the whole site.
+   ============================================================ */
+:root {
+  --ink:        #0b0b0e;
+  --ink-2:      #0e0e12;
+  --surface:    #131318;
+  --surface-2:  #17171d;
+  --line:       rgba(255, 255, 255, 0.09);
+  --line-soft:  rgba(255, 255, 255, 0.05);
+
+  --text:       #f3f1ea;
+  --text-2:     #b6b4ac;
+  --text-3:     #76746d;
+
+  --accent:     #f5d90a;
+  --accent-ink: #0b0b0e;
+  --accent-dim: color-mix(in oklab, var(--accent) 22%, transparent);
+
+  --font-display: "Space Grotesk", "Helvetica Neue", sans-serif;
+  --font-serif:   "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body:    "Manrope", "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --maxw: 1180px;
+  --gutter: clamp(20px, 5vw, 64px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

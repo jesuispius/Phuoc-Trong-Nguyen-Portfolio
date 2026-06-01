@@ -1,70 +1,104 @@
-# Getting Started with Create React App
+# Phuoc Nguyen — Portfolio
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A personal portfolio for **Phuoc Nguyen**, Software Engineer. Dark editorial-tech
+aesthetic with an electric-lime accent: a big bottom-anchored portrait, a serif
+`PHUOC / NGUYEN` nameplate overlapping the lower-left, fine grid lines, subtle
+grain, and a set of motion touches (cursor glow, scroll reveals, parallax tilt,
+magnetic buttons, an infinite skills marquee).
 
-## Available Scripts
+Built with **Create React App** (React 18). The design started as an HTML/CSS/JS
+prototype and was rebuilt here as a responsive, component-driven React app.
 
-In the project directory, you can run
+## Quick start
 
-### `npm start`
+```bash
+npm install
+npm start      # dev server — http://localhost:3000/Phuoc-Trong-Nguyen-Portfolio
+npm run build  # optimized production bundle in build/
+npm run deploy # build + publish to GitHub Pages (gh-pages)
+```
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+> The app is served under the `/Phuoc-Trong-Nguyen-Portfolio/` base path (set by
+> the `homepage` field in `package.json` for GitHub Pages). Change `homepage` if
+> you host it elsewhere.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Editing content
 
-### `npm test`
+All copy lives in one place — **[`src/data/content.js`](src/data/content.js)**.
+Components render from this data, so updating text, jobs, projects, skills, or
+links never requires touching markup.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+Strings support a small inline-markup syntax (parsed by
+[`src/utils/richText.jsx`](src/utils/richText.jsx)), which can be nested:
 
-### `npm run build`
+| Token            | Renders as                  | Use for              |
+| ---------------- | --------------------------- | -------------------- |
+| `[[hl:…]]`       | `<span class="hl">`         | brush highlight      |
+| `[[accent:…]]`   | `<span class="accent">`     | accent-colored text  |
+| `[[white:…]]`    | `<span class="text-white">` | forced white         |
+| `[[muted:…]]`    | `<span class="muted">`      | muted text           |
+| `[[b:…]]`        | `<b>`                       | bold emphasis        |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Theming
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Design tokens (colors, fonts, spacing) are CSS custom properties in
+**[`src/styles/variables.css`](src/styles/variables.css)**. To re-theme the whole
+site, change a single token — e.g. `--accent` swaps the accent color everywhere.
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## Project structure
 
-### `npm run eject`
+```
+src/
+  data/content.js        Single source of truth for all copy
+  utils/richText.jsx     Inline-markup parser ([[hl:…]], [[accent:…]], …)
+  styles/
+    variables.css        Design tokens (change --accent to re-theme)
+    global.css           Base styles, reveal animation, grain, shared .btn/.tag/.hl
+  hooks/                 Reusable behavior (see below)
+  components/            One folder per UI piece, with co-located CSS
+    Reveal, SectionHead, Tags, CustomCursor   ← reusable primitives
+    Nav, Hero, Marquee, About, Experience, Work,
+    Projects, Skills, SoftSkills, Education, Contact, Footer
+  App.jsx                Composes the page
+  index.js               Entry point
+public/portrait via src/assets/portrait.png (bundled by webpack)
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Hooks
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Hook                | Responsibility                                            |
+| ------------------- | --------------------------------------------------------- |
+| `useReveal`         | Scroll-reveal via `IntersectionObserver` (one-shot)       |
+| `useActiveSection`  | Highlights the nav link for the section in view           |
+| `useScrolled`       | Condensed/blurred nav after scrolling past a threshold    |
+| `useGreeting`       | Cycles the hero greeting (Hello → Xin chào → Bonjour)     |
+| `useTilt`           | Hero mouse-parallax via `--px`/`--py` custom properties   |
+| `useMagnetic`       | Magnetic pull on CTAs toward the cursor                   |
+| `useSpotlight`      | Cursor-following radial spotlight inside work cards        |
+| `useSmoothAnchors`  | Smooth in-page `#` scrolling with a fixed-nav offset      |
+| `useMediaPrefs`     | Reports `fine` pointer + `reduceMotion` to gate effects   |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Accessibility & motion
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- All motion-heavy effects respect `prefers-reduced-motion`.
+- The custom cursor and parallax/magnetic effects are disabled on touch /
+  coarse pointers (native cursor restored).
+- Layout is responsive from large desktop down to small phones; multi-column
+  sections collapse to single columns and the nav becomes a hamburger menu
+  below 860px.
 
-## Learn More
+## Sections
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Hero → Skills marquee → About → Experience → Selected Work → Projects →
+Skills (node tree) → Soft Skills → Education → Contact → Footer.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Deployment
 
-### Code Splitting
+Publishes to GitHub Pages via the `gh-pages` package:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+```bash
+npm run deploy
+```
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+This runs `npm run build` (`predeploy`) and pushes `build/` to the `gh-pages`
+branch.

@@ -1,0 +1,36 @@
+.contact {
+  padding-block: clamp(100px, 16vw, 200px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.contact .glow-blob {
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, var(--accent-dim), transparent 60%);
+  filter: blur(20px);
+  z-index: 0;
+  pointer-events: none;
+}
+.contact .wrap { position: relative; z-index: 2; }
+.contact h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(40px, 9vw, 120px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+  margin: 24px 0 0;
+}
+.contact h2 a { transition: color 0.3s; display: inline-block; will-change: transform; }
+.contact h2 a:hover { color: var(--accent); }
+.contact .sub {
+  color: var(--text-2);
+  font-size: clamp(17px, 2vw, 21px);
+  max-width: 50ch;
+  margin: 32px auto 44px;
+}
+.contact-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
