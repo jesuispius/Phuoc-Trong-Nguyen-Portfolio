@@ -1,0 +1,154 @@
+/* skill tree / node graph */
+.skill-tree { display: flex; flex-direction: column; align-items: center; }
+.tree-root {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 11px 22px;
+  z-index: 2;
+}
+.tree-root .tr-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-dim);
+}
+.tree-root::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 34px;
+  background: var(--line);
+}
+.skills-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.4vw, 30px);
+  width: 100%;
+  margin-top: 34px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+}
+.skills-grid::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 16.66%;
+  right: 16.66%;
+  height: 1px;
+  background: var(--line);
+}
+.skill-col {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 26px 28px;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease), opacity 0.9s var(--ease);
+}
+.skill-col::before {
+  content: "";
+  position: absolute;
+  top: -18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 18px;
+  background: var(--line);
+}
+.skill-col::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1.5px solid var(--accent);
+  z-index: 2;
+}
+.skill-col:hover {
+  background: var(--surface);
+  border-color: color-mix(in oklab, var(--accent) 42%, var(--line));
+  transform: translateY(-3px);
+}
+.skill-col h4 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-2);
+  margin: 0 0 22px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.skill-col h4 .n { color: var(--accent); }
+.skill-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 22px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.skill-col ul::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 7px;
+  bottom: 7px;
+  width: 1px;
+  background: var(--line);
+}
+.skill-col li {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.skill-col li::before {
+  content: "";
+  position: absolute;
+  left: -17px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1.6px solid var(--accent);
+  transform: translate(-50%, -50%);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.skill-col li:hover::before {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-dim);
+}
+
+@media (max-width: 980px) {
+  .skills-grid { grid-template-columns: 1fr; margin-top: 26px; gap: 16px; }
+  .skills-grid::before { display: none; }
+  .skill-col::before { top: -16px; height: 16px; }
+  .skill-col:first-child::before { display: block; }
+}

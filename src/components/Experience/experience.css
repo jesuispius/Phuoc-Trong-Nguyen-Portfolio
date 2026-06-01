@@ -1,0 +1,59 @@
+.timeline { display: flex; flex-direction: column; }
+.job {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: clamp(24px, 5vw, 70px);
+  padding-block: 46px;
+  border-top: 1px solid var(--line);
+  transition: background 0.4s;
+}
+.job:last-child { border-bottom: 1px solid var(--line); }
+.job:hover { background: linear-gradient(90deg, var(--surface) 0%, transparent 70%); }
+.job-when {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: var(--text-3);
+}
+.job-when .now { color: var(--accent); }
+.job-place {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--text-2);
+}
+.job-role {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(24px, 3.4vw, 38px);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0 0 22px;
+}
+.job-role .at { color: var(--text-3); font-weight: 400; }
+.job ul {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.job ul li {
+  position: relative;
+  padding-left: 26px;
+  color: var(--text-2);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.job ul li::before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+}
+.job ul li b { color: var(--text); font-weight: 600; }
+
+@media (max-width: 680px) {
+  .job { grid-template-columns: 1fr; gap: 18px; }
+}

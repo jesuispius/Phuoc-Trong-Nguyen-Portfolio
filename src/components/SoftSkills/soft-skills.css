@@ -1,0 +1,70 @@
+.soft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(264px, 1fr));
+  gap: 18px;
+}
+.soft-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 26px 26px 28px;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease), border-color 0.3s, background 0.3s, opacity 0.9s var(--ease);
+}
+.soft-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at 100% 0, var(--accent-dim), transparent 58%);
+  opacity: 0;
+  transition: opacity 0.35s;
+  pointer-events: none;
+}
+.soft-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklab, var(--accent) 42%, var(--line));
+}
+.soft-card:hover::before { opacity: 1; }
+.sc-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+.sc-no {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+.sc-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 1.6px solid var(--accent);
+  transition: background 0.25s, box-shadow 0.25s;
+}
+.soft-card:hover .sc-dot {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-dim);
+}
+.soft-card h3 {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 21px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+.soft-card p {
+  position: relative;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text-2);
+}

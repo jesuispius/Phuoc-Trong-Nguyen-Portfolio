@@ -1,0 +1,163 @@
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 92px;
+  padding-bottom: 40px;
+  padding-left: clamp(20px, 5vw, 64px);
+  padding-right: clamp(20px, 5vw, 64px);
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-image:
+    linear-gradient(var(--line-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line-soft) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+}
+
+/* editorial composition: big portrait + overlapping two-line name */
+.hero-editorial {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: min(76vh, 760px);
+  perspective: 1400px;
+}
+
+/* bottom-left cluster: greeting sits right above the two-line name */
+.he-namewrap {
+  position: absolute;
+  left: 0;
+  bottom: clamp(6px, 2vh, 26px);
+  z-index: 5;
+  will-change: transform;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+}
+.hero-greet {
+  margin: 0 0 6px 6px;
+  perspective: 700px;
+  min-height: 1.1em;
+}
+.hero-greet .greet {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(26px, 3vw, 46px);
+  letter-spacing: 0;
+  color: var(--accent);
+  transform-origin: center bottom;
+  backface-visibility: hidden;
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.55));
+  transition: transform 0.4s var(--ease), opacity 0.4s var(--ease);
+}
+.hero-greet .greet.flip { transform: rotateX(-90deg) translateY(-6px); opacity: 0; }
+
+/* big bottom-anchored portrait */
+.he-portrait {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-46%) translate3d(var(--px, 0px), var(--py, 0px), 0);
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 2;
+  will-change: transform;
+}
+.figure-glow {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 128%;
+  height: 96%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side at 50% 42%, var(--accent-dim), transparent 72%);
+  filter: blur(58px);
+  opacity: 0.6;
+  z-index: 0;
+  pointer-events: none;
+}
+/* darkens lower portrait so the overlapping name stays legible */
+.stage-scrim {
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -2%;
+  height: 52%;
+  background: linear-gradient(to top, var(--ink) 6%, color-mix(in oklab, var(--ink) 62%, transparent) 42%, transparent 86%);
+  z-index: 3;
+  pointer-events: none;
+}
+.portrait-wrap {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  transition: transform 0.6s var(--ease);
+}
+.portrait-photo {
+  display: block;
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: bottom;
+  filter: contrast(1.03) brightness(1.03) saturate(1.05) drop-shadow(0 24px 44px rgba(0, 0, 0, 0.5));
+  transition: transform 0.6s var(--ease);
+}
+.he-portrait:hover .portrait-photo { transform: scale(1.012); }
+
+/* two big serif lines overlapping the lower-left of the portrait */
+.he-name {
+  margin: 0;
+  text-align: left;
+  pointer-events: none;
+}
+.hn-top,
+.hn-bottom {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: clamp(58px, 11.5vw, 184px);
+  line-height: 0.82;
+  letter-spacing: 0.004em;
+  white-space: nowrap;
+  color: #f2eee5;
+  filter: drop-shadow(0 8px 30px rgba(0, 0, 0, 0.6));
+}
+.hn-bottom { margin-left: clamp(8px, 1.4vw, 26px); }
+.hn-bottom::after {
+  content: ".";
+  color: var(--accent);
+}
+
+@media (max-width: 1040px) {
+  .he-namewrap { bottom: clamp(4px, 1.5vh, 18px); }
+}
+@media (max-width: 820px) {
+  .hero { padding-top: 104px; padding-bottom: 48px; }
+  .hero-editorial { min-height: 0; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .he-portrait { position: relative; bottom: auto; left: auto; transform: none; height: auto; order: 1; }
+  .portrait-wrap { height: auto; }
+  .portrait-photo { height: clamp(300px, 52vh, 460px); }
+  .stage-scrim { display: none; }
+  .he-namewrap { position: relative; left: auto; bottom: auto; order: 2; margin-top: clamp(10px, 3vw, 22px); text-align: center; }
+  .hero-greet { margin: 0 0 6px; text-align: center; }
+  .he-name { text-align: center; }
+  .hn-top,
+  .hn-bottom { font-size: clamp(54px, 14vw, 116px); }
+  .hn-bottom { margin-left: 0; }
+}
+@media (max-width: 680px) {
+  .portrait-photo { height: clamp(260px, 44vh, 400px); }
+}
